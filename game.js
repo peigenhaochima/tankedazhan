@@ -46,6 +46,11 @@ let particles = [];
 let spawnPoints = [];
 let keys = {};
 
+const playerImg = new Image();
+playerImg.src = 'TempDragFile_20260521_181217.png';
+const enemyImg = new Image();
+enemyImg.src = 'TempDragFile_20260521_181205.png';
+
 class Tank {
     constructor(x, y, color, isPlayer = false) {
         this.x = x;
@@ -132,22 +137,21 @@ class Tank {
         ctx.rotate(this.direction * Math.PI / 2);
         ctx.translate(-this.width / 2, -this.height / 2);
 
-        // 坦克身体
-        ctx.fillStyle = this.color;
-        ctx.fillRect(2, 2, this.width - 4, this.height - 4);
-
-        // 履带
-        ctx.fillStyle = '#333';
-        ctx.fillRect(0, 0, 4, this.height);
-        ctx.fillRect(this.width - 4, 0, 4, this.height);
-
-        // 炮塔
-        ctx.fillStyle = this.isPlayer ? '#4a90d9' : '#d94a4a';
-        ctx.fillRect(this.width / 2 - 8, this.height / 2 - 8, 16, 16);
-
-        // 炮管
-        ctx.fillStyle = '#555';
-        ctx.fillRect(this.width / 2 - 3, 0, 6, this.height / 2 - 5);
+        const img = this.isPlayer ? playerImg : enemyImg;
+        if (img.complete && img.naturalWidth > 0) {
+            ctx.drawImage(img, 0, 0, this.width, this.height);
+        } else {
+            // fallback: 代码绘制
+            ctx.fillStyle = this.color;
+            ctx.fillRect(2, 2, this.width - 4, this.height - 4);
+            ctx.fillStyle = '#333';
+            ctx.fillRect(0, 0, 4, this.height);
+            ctx.fillRect(this.width - 4, 0, 4, this.height);
+            ctx.fillStyle = this.isPlayer ? '#4a90d9' : '#d94a4a';
+            ctx.fillRect(this.width / 2 - 8, this.height / 2 - 8, 16, 16);
+            ctx.fillStyle = '#555';
+            ctx.fillRect(this.width / 2 - 3, 0, 6, this.height / 2 - 5);
+        }
 
         ctx.restore();
     }
