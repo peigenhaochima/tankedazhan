@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="gameInfo">
+            <div id="score">得分: <span>0</span></div>
+            <div id="lives">生命: <span>3</span></div>
+            <div id="level">关卡: <span>1</span></div>
+            <div id="enemies">敌人: <span>0</span></div>
+        </div>
+        <canvas id="gameCanvas" width="780" height="580"></canvas>
+        <div id="controls">
+            <p>操作说明: WASD/方向键移动 | 空格射击 | P暂停</p>
+        </div>
+        <div id="gameOver" class="hidden">
+            <h2>游戏结束</h2>
+            <p>最终得分: <span id="finalScore">0</span></p>
+            <button id="restartBtn">重新开始</button>
+        </div>
+        <div id="startScreen">
+            <h1>坦克大战</h1>
+            <p>消灭所有敌人坦克，保卫基地！</p>
+            <button id="startBtn">开始游戏</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
